@@ -1,11 +1,12 @@
 name: Security
+
 on: [pull_request, push]
 
 permissions:
   contents: read
-  security-events: write   # upload SARIF lên Security tab
-  pull-requests: write     # post PR comment
-  actions: read            # codeql-action đọc workflow run
+  security-events: write
+  pull-requests: write
+  actions: read
 
 jobs:
   radar:
@@ -13,14 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0     # bắt buộc — impact cần diff với base branch
+          fetch-depth: 0
+
       - uses: CosmicAlpaca/Source-Code-Security-Scanner_v2@main
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          # Tuỳ chọn (giá trị mặc định):
-          # path: "."            # thư mục cần scan
-          # fail-on: ""          # "error" | "warning" | "info" để chặn; rỗng = chỉ báo cáo
-          # rules-only: "false"  # "true" = offline, chỉ bundled rules
-          # comment: "true"      # "false" = bỏ PR comment
-          # sarif: "true"        # "false" = bỏ upload Security tab
-```
+          # fail-on: "error"
+          # rules-only: "true"
